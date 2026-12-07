@@ -1,9 +1,9 @@
 ma,hoat_dong,ket_luan,co_so,nguyen_tac,ly_do
-H1,"Dùng vị trí đón, trả để ghép tài xế và tính cước",,,,
-H2,Gửi SMS khuyến mãi theo lịch sử chuyến cho khách chưa bật ô “nhận tiếp thị”,,,,
-H3,"Đọc danh bạ của khách để gợi ý “mời bạn bè”, ô cho phép bật sẵn",,,,
-H4,Cung cấp hành trình một chuyến cho cơ quan điều tra theo văn bản yêu cầu,,,,
-H5,Bán lịch sử chuyến cho công ty bảo hiểm để họ định giá phí xe,,,,
-H6,"Giữ ảnh khuôn mặt tài xế vô thời hạn sau khi tài xế nghỉ, “phòng khi cần”",,,,
-H7,"Dùng số chuyến đã gộp theo quận, không còn từng người, để điều phối xe",,,,
-H8,Khách bấm SOS: gửi vị trí thời gian thực của chuyến cho người thân,,,,
+H1,"Dùng vị trí đón, trả để ghép tài xế và tính cước",DUOC,THOA_THUAN,DUNG_MUC_DICH;TOI_THIEU,"Thực hiện thỏa thuận đặt xe giữa khách hàng và CaseCo (Luật 91/2025, Điều 19 khoản 1 điểm d), đúng mục đích cung cấp dịch vụ và chỉ dùng dữ liệu vị trí tối thiểu cần thiết."
+H2,Gửi SMS khuyến mãi theo lịch sử chuyến cho khách chưa bật ô “nhận tiếp thị”,KHONG,KHONG_CO,DUNG_MUC_DICH;TRACH_NHIEM,"Tiếp thị nằm ngoài thỏa thuận đặt xe nên cần sự đồng ý riêng hợp lệ theo Luật 91/2025 Điều 9; khách chưa bật ô nên hiện không có cơ sở pháp lý và việc gửi sẽ sai mục đích."
+H3,"Đọc danh bạ của khách để gợi ý “mời bạn bè”, ô cho phép bật sẵn",KHONG,KHONG_CO,TOI_THIEU;DUNG_MUC_DICH,"Ô bật sẵn không phải sự đồng ý hợp lệ theo Luật 91/2025 Điều 9 khoản 4 và NĐ 356/2025 Điều 6 (cấm mặc định đồng ý), cần xin đồng ý riêng rõ ràng và đọc toàn bộ danh bạ dễ vượt mức tối thiểu."
+H4,Cung cấp hành trình một chuyến cho cơ quan điều tra theo văn bản yêu cầu,DUOC,CO_QUAN_NHA_NUOC,TOI_THIEU;TRACH_NHIEM,"Không cần đồng ý khi cung cấp theo văn bản yêu cầu hợp pháp của cơ quan điều tra (Luật 91/2025, Điều 19 khoản 1 điểm c và điểm b), nhưng chỉ giao tối thiểu đúng một chuyến liên quan và lưu vết giải trình."
+H5,Bán lịch sử chuyến cho công ty bảo hiểm để họ định giá phí xe,KHONG,KHONG_CO,DUNG_MUC_DICH;TRACH_NHIEM,"Luật 91/2025 (Điều 7) nghiêm cấm mua bán dữ liệu cá nhân và mục đích định giá bảo hiểm hoàn toàn sai lệch với mục đích thu thập ban đầu nên không có cơ sở pháp lý."
+H6,"Giữ ảnh khuôn mặt tài xế vô thời hạn sau khi tài xế nghỉ, “phòng khi cần”",KHONG,KHONG_CO,LUU_CO_THOI_HAN;TOI_THIEU;DUNG_MUC_DICH,"Ảnh khuôn mặt là dữ liệu nhạy cảm; giữ vô thời hạn sau khi tài xế nghỉ chỉ để “phòng khi cần” không có cơ sở pháp lý và vi phạm nguyên tắc lưu có thời hạn, tối thiểu hóa (Luật 91/2025, Điều 3)."
+H7,"Dùng số chuyến đã gộp theo quận, không còn từng người, để điều phối xe",DUOC,THOA_THUAN,TOI_THIEU;AN_TOAN,"Dữ liệu đã tổng hợp theo quận và không còn gắn với từng cá nhân nên không còn là dữ liệu cá nhân theo Luật 91/2025; được dùng điều phối xe phục vụ thực hiện thỏa thuận dịch vụ (Điều 19.1.d) miễn bảo đảm không tái định danh."
+H8,Khách bấm SOS: gửi vị trí thời gian thực của chuyến cho người thân,DUOC,BAO_VE_TINH_MANG,DUNG_MUC_DICH;TOI_THIEU;AN_TOAN,"Tình huống khẩn cấp để bảo vệ ngay tính mạng và sức khỏe của khách hàng (Luật 91/2025, Điều 19 khoản 1 điểm a), chỉ gửi tối thiểu vị trí thời gian thực của chuyến hiện tại cho người thân để hỗ trợ kịp thời."
