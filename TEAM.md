@@ -36,8 +36,8 @@ Mỗi bạn sao chép mục dưới đây và ghi một việc cụ thể mình 
 
 ### @Nguyenvantung04
 
-- Việc đã làm:
-- Điều học được:
+- Việc đã làm: Thực hiện Chu trình 1 (Người đọc đối chiếu căn cứ Luật 91/2025 & NĐ 356/2025), Chu trình 2 (Người gõ `ngay-06/ban-do-muc-dich.csv` cho 9 hệ thống + bản sao `file_excel_doi_tac`), Chu trình 3 (Người chạy `kiem_an_danh.py`), và Lab 6 (lập `ngay-06/luong-du-lieu.csv`, mục 4 chuyển ra nước ngoài trong `ngay-06/dpia.md`, và nhóm rủi ro `LO_LOT`, `CHUYEN_NUOC_NGOAI`, `LUU_QUA_HAN` trong `ngay-06/rui-ro.csv`).
+- Điều học được: Phân biệt rõ bên xử lý/bên thứ ba khi dữ liệu đi ra nước ngoài (phải lập hồ sơ Mẫu số 09 gửi A05 trong 60 ngày), tầm quan trọng của việc kiểm tra SDK bên thứ ba bật mặc định để phát hiện dữ liệu thu thừa, và luôn gắn Owner là chức danh nghiệp vụ thay vì Data Engineering/IT.
 
 ### @BSFactor
 

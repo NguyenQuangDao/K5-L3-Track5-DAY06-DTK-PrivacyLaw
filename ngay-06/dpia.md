@@ -29,8 +29,8 @@
 
 ## 4 · Chuyển ra nước ngoài
 
-- Các chặng ra nước ngoài nhóm tìm được: …
-- Hồ sơ cần lập, gửi ai, hạn bao lâu: …
+- Các chặng ra nước ngoài nhóm tìm được: (1) App tài xế và kho tài xế gửi `anh_khuon_mat`, `anh_cccd` sang API của **FaceCheck Pte. Ltd.** đặt tại **Singapore**; (2) Kho tài xế sao lưu hằng đêm sang dịch vụ đám mây vùng **Singapore** gồm `anh_khuon_mat`, `vector_khuon_mat`, `anh_cccd`, `toa_do_gps`; (3) Ngoài ra, **SDK phân tích bên thứ ba** đang bật mặc định thu `danh_ba_dien_thoai` và `danh_sach_ung_dung` nhưng chưa rõ vị trí máy chủ lưu trữ (tạm xếp vào diện có rủi ro chuyển ra nước ngoài cần kiểm tra và tắt ngay).
+- Hồ sơ cần lập, gửi ai, hạn bao lâu: Phải lập **Hồ sơ đánh giá tác động chuyển dữ liệu cá nhân ra nước ngoài** theo **Mẫu số 09** (kèm **Mẫu 01a/01b** theo **Nghị định 356/2025/NĐ-CP, Điều 18**), gửi cơ quan chuyên trách bảo vệ dữ liệu cá nhân thuộc Bộ Công an (**Cục A05**) trong thời hạn **60 ngày** kể từ ngày đầu tiên chuyển dữ liệu ra nước ngoài (**Luật 91/2025/QH15, Điều 20**).
 
 ## 5 · Quyền của tài xế
 
