@@ -8,18 +8,19 @@
 
 ## Chu trình 2 · Yêu cầu của chủ thể
 
-`python3 scripts/kiem_yeu_cau.py --chi-tiet Y02` dừng với **9 lỗi** do cả 9 hệ thống trong bản đồ chưa được ghi mục đích. Máy chưa in hạn thực hiện và tình trạng cho bất kỳ yêu cầu nào.
+`python3 scripts/kiem_yeu_cau.py --chi-tiet Y02` chạy thành công trên bản đồ 10 dòng: 9 hệ thống ban đầu và `file_excel_doi_tac`. Máy không còn báo bản sao lineage nằm ngoài bản đồ. Mốc xét trễ mặc định của bài là **08/12/2026**, không phải ngày chạy thực tế; các ngày trong bảng đều thuộc năm 2026.
 
-| Yêu cầu | Hạn thực hiện máy tính | Tình trạng máy in | Nhóm có đồng ý không |
-|---|---|---|---|
-| Y02 (xóa) | Chưa tính vì bản đồ chưa hợp lệ | Chưa in bảng yêu cầu | Chờ người phụ trách hoàn thiện bản đồ rồi kiểm lại |
-| Y05 (phản đối dùng để huấn luyện) | Chưa tính vì bản đồ chưa hợp lệ | Chưa in bảng yêu cầu | Chờ xác định đúng các bên cần cùng ngừng xử lý |
-| Y06 (rút đồng ý tiếp thị) | Chưa tính vì bản đồ chưa hợp lệ | Chưa in bảng yêu cầu | Chờ kết quả máy và đối chiếu Điều 5 |
-| Y08 (xóa) | Chưa tính vì bản đồ chưa hợp lệ | Chưa in bảng yêu cầu | Chờ kết quả máy và căn cứ phần phải giữ |
+| Yêu cầu | Hạn phản hồi | Hạn thực hiện máy tính | Tình trạng máy in | Nhận xét rà soát, chờ nhóm xác nhận |
+|---|---|---|---|---|
+| Y02 (xóa) | 09/11 | 05/12, 30 ngày | phản hồi trễ 3 ngày | Phản hồi 12/11 muộn; hoàn thành 04/12 trước hạn thực hiện, hai hạn phải xét riêng |
+| Y05 (phản đối huấn luyện) | 01/12 | 12/12, 15 ngày | phản hồi trễ 1 ngày; CHƯA XONG · còn 4 ngày | Ngày phản hồi 02/12 muộn; phạm vi hiện chỉ gồm tập huấn luyện nội bộ |
+| Y06 (rút đồng ý tiếp thị) | 07/12 | 23/12, 20 ngày | CHƯA PHẢN HỒI · TRỄ; CHƯA XONG · còn 15 ngày | Có bên ngoài cùng xử lý; tình trạng trễ phản hồi là tại mốc xét 08/12 |
+| Y08 (xóa) | 02/12 | 30/12, 30 ngày | CHƯA XONG · còn 22 ngày | Phản hồi 01/12 trong hạn; chưa hoàn thành nhưng chưa trễ hạn thực hiện |
 
-- Đọc trực tiếp `du-lieu/lineage.csv` thấy bản sao `file_excel_doi_tac` nhận từ `kho_phan_tich`, chưa có trong bản đồ ban đầu. Cần xác minh người xuất, bên giữ và nơi lưu; đây là nhận xét từ tệp nguồn, chưa phải cảnh báo do script in ở lần chạy hiện tại.
-- Y02 và phần giữ lại: hệ thống kế toán có thể phải giữ đúng chứng từ thuộc nghĩa vụ kế toán, nhưng phải xác nhận loại chứng từ, thời hạn và ghi văn bản/điều vào `can_cu_giu`. Không tự quyết giữ toàn bộ hồ sơ khách hàng chỉ vì một phần là chứng từ; tách phần giữ khỏi mục đích tiếp thị hoặc huấn luyện. Danh sách cuối chờ người phụ trách bản đồ xác nhận.
-- Lệnh tái kiểm: `python3 scripts/kiem_yeu_cau.py` và `python3 scripts/kiem_yeu_cau.py --chi-tiet Y02`. Script mặc định xét trễ tại 08/12/2026, không phải ngày chạy thực tế; cần ghi rõ mốc xét này hoặc truyền `--ngay`.
+- Bản sao ban đầu thiếu là `file_excel_doi_tac`, xuất từ `kho_phan_tich` sang đối tác bảo hiểm; bản đồ mới đã thêm dòng này với cơ sở `KHONG_CO`. Không còn cảnh báo thiếu bản sao chỉ chứng minh bản đồ đã bao phủ nút lineage đã biết, không chứng minh đối tác đã ngừng xử lý hoặc xóa dữ liệu.
+- Y02 phải xử lý tại 9 nơi: `app_dat_xe`, `cong_cu_sms`, `crm_cskh`, `danh_sach_quang_cao`, `file_excel_doi_tac`, `ghi_am_tong_dai`, `kho_phan_tich`, `sao_luu`, `tap_huan_luyen_goi_y`.
+- Máy giữ lại `he_thong_ke_toan` theo căn cứ nhóm đã ghi: Nghị định 174/2016/NĐ-CP Điều 13, chứng từ kế toán tối thiểu 10 năm. Cần xác nhận phạm vi loại chứng từ áp dụng, chỉ giữ phần thuộc nghĩa vụ, ngừng dùng cho mục đích khác và có bằng chứng xử lý các bản sao. Đây là căn cứ đầu vào của nhóm, không phải kết luận pháp lý do script kiểm chứng.
+- `kiem_yeu_cau.py` tính hạn phản hồi bằng ngày làm việc, bỏ cuối tuần và ngày trong `ngay-nghi.csv`; hạn thực hiện tính theo ngày lịch. Hạn dài hơn tùy việc bên ngoài tham gia thực hiện, không chỉ tùy dữ liệu có ở nước ngoài hay không.
 
 ## Chu trình 3 · k-ẩn danh
 
@@ -30,13 +31,16 @@
 
 ## Lab 6 · DPIA
 
-- `python3 scripts/kiem_dpia.py` sau khi thêm R2–R5: **7 lỗi, 0 dòng cảnh báo `!`**. Luồng hiện chỉ có 1 mũi tên mẫu; mục đích P1 chưa có cơ sở, trường cần và căn cứ; `dpia.md` ngoài mục 5 còn 19 ô mẫu và chưa có kết luận hợp lệ.
-- Số chặng ra nước ngoài máy tìm được: **0**. Đây là kết quả trên bảng luồng chưa hoàn thiện, không chứng minh không có chuyển dữ liệu. Đặc tả nêu FaceCheck Singapore và sao lưu Singapore; SDK chưa rõ nơi lưu. Cần hoàn thiện luồng trước khi đối chiếu lại.
-- Dữ liệu nhạy cảm trong luồng máy in: **không có**, vì luồng mẫu chỉ chứa `thoi_diem_quet`; không phải kết luận tính năng không xử lý dữ liệu nhạy cảm.
-- Số trường thu thừa máy tính: **7**, gồm `anh_khuon_mat`, `danh_ba_dien_thoai`, `danh_sach_ung_dung`, `gia_toc`, `thoi_diem_quet`, `toa_do_gps`, `toc_do`. Do `truong_can` đang trống, đây là chênh lệch kỹ thuật tạm thời giữa luồng/SDK và bảng mục đích, phải rà lại khi bảng mục đích hoàn thiện.
-- Rủi ro trước/sau máy in: R1 **6/3**, R2 **9/9**, R3 **9/9**, R4 **9/9**, R5 **6/6**. Rủi ro còn lại cao nhất **9**; kết luận trong `dpia.md` máy in **—**, tức chưa có. R2–R5 giữ nguyên điểm vì mới có đề xuất, chưa có bằng chứng thực thi. R1 là dòng kế thừa của người phụ trách lộ lọt, cần xác nhận hợp đồng và bằng chứng xóa trước khi công nhận điểm 3; điều khoản 90 ngày hiện tại chưa phải cam kết 24 giờ.W
-- Charter đã kế thừa bốn mục Checkpoint 1 từ bản Ngày 5 phiên bản `ee53a06`, giữ rõ nguồn và viết đủ bảy ý bảo vệ dữ liệu; chưa coi lịch lưu giữ đề xuất của Ngày 5 là sàn luật đã xác nhận.
-- Kiểm tra tích hợp: `python3 -m labkit` còn **2 nhóm lỗi hình thức** là bản đồ và DPIA. `python3 -m labkit --capstone` còn **3 nhóm lỗi**, thêm bản nháp DPIA capstone còn 23 ô mẫu. Cả hai lệnh xác nhận cấu hình k-ẩn danh đạt và nhật ký đã điền; lệnh capstone xác nhận mục bảo vệ dữ liệu trong Charter đã điền. Chưa lệnh nào báo sẵn sàng nộp.
+- `python3 scripts/kiem_dpia.py` hiện còn **6 lỗi, 0 dòng cảnh báo `!`**: bảng mục đích cần thêm mục đích; P1 thiếu cơ sở, trường cần và căn cứ; `dpia.md` còn 17 ô mẫu ngoài phần BSFactor và chưa có kết luận hợp lệ. Không có cảnh báo không có nghĩa hồ sơ đã hoàn chỉnh.
+- Bảng luồng có **8 mũi tên**. Máy đếm **4 mũi tên** gắn `NUOC_NGOAI`: `app_tai_xe → api_facecheck`, `kho_tai_xe → api_facecheck`, `kho_tai_xe → dam_may_sao_luu`, `app_tai_xe → sdk_phan_tich`. Hai mũi tên đầu cùng tới FaceCheck, không phải hai nhà cung cấp. SDK đang được gắn ra nước ngoài dù ghi chú nói chưa rõ nơi lưu; đề nghị người phụ trách luồng xác minh, không coi đây là chặng ra nước ngoài đã được chứng minh.
+- Dữ liệu nhạy cảm máy in: `anh_cccd`, `anh_khuon_mat`, `danh_sach_ung_dung`, `toa_do_gps`, `vector_khuon_mat`.
+- Máy tính **13 trường thu thừa**: `anh_cccd`, `anh_khuon_mat`, `danh_ba_dien_thoai`, `danh_sach_ung_dung`, `diem_an_toan`, `gia_toc`, `ket_qua_khop`, `muc_uu_tien`, `tai_xe_id`, `thoi_diem_quet`, `toa_do_gps`, `toc_do`, `vector_khuon_mat`. Đây là chênh lệch giữa luồng/SDK và bảng `truong_can` còn trống; cần tính lại sau khi bảng mục đích hoàn thiện, không coi cả 13 trường đều đã được chứng minh là không cần.
+- Rủi ro trước/sau máy in: R1 **6/3**, R2 **9/9**, R3 **9/9**, R4 **9/9**, R5 **6/6**, R6 **9/2**, R7 **6/2**. Rủi ro còn lại cao nhất **9**; kết luận máy in **—**, nghĩa là chưa có. R2–R5 giữ điểm vì biện pháp mới là đề xuất. R1, R6, R7 thuộc phần người phụ trách khác, cần đối chiếu bằng chứng trước khi công nhận điểm sau; chưa có bằng chứng trong repo rằng hợp đồng, tắt SDK, đổi vùng sao lưu hoặc xóa tự động đã được triển khai.
+- BSFactor đã viết mục 5 quyền tài xế, gồm thông báo trước, khiếu nại và xem lại bởi con người, thời hạn lưu đề xuất, rút đồng ý/phản đối, chuyển yêu cầu tới FaceCheck, thông báo vi phạm 72 giờ, Mẫu 08 và lưu hồ sơ ít nhất 5 năm từ khi khắc phục xong. Đã có bốn loại rủi ro được giao: `QUYET_DINH_TU_DONG`, `THU_THUA`, `SAI_MUC_DICH`, `KHONG_MINH_BACH`.
+- Rà owner: **7/7 dòng** có chức danh nghiệp vụ, không dùng IT hoặc Data Engineering làm owner. Đối chiếu bảng phân loại Ngày 5: ảnh khuôn mặt thuộc `Trưởng phòng Quản lý tài xế`, còn bảng hiện tại dùng `Trưởng bộ phận Quản lý tài xế`; cần thống nhất tên chức danh hoặc xác nhận ủy quyền, chưa tự coi hai tên là cùng một người chịu trách nhiệm. `Giám đốc Vận hành` có trong danh mục Ngày 5; `Giám đốc Sản phẩm` của R3 là chức danh được đề xuất cho tính năng mới, chưa có trong bảng phân loại Ngày 5, cần bổ sung ánh xạ RACI. Không đổi owner của người khác chỉ để tên khớp.
+- Charter đã kế thừa bốn mục Checkpoint 1 Ngày 2–5 và đủ bảy ý Ngày 6, liên kết tới bản đồ, DPIA và cấu hình khái quát; phân vai hội đồng chỉ giữ chức danh. Các điểm số và trạng thái hồ sơ trong Charter đã được cập nhật theo đầu vào vừa pull, kết luận và chữ ký tiếp tục chờ người có thẩm quyền.
+- `python3 -m labkit --capstone` còn **2 nhóm lỗi hình thức**: DPIA chính và bản nháp DPIA capstone còn 23 ô mẫu. Cơ sở pháp lý, đồng ý, bản đồ, cấu hình k-ẩn danh, nhật ký và mục bảo vệ dữ liệu trong Charter đều qua kiểm tra hình thức. Tệp `ket-qua/dpia-tom-tat.md` đã được script sinh lại.
+- Phụ thuộc: người phụ trách mục đích và các mục 1–3, 6 DPIA hoàn thiện nội dung; các thành viên phụ trách DPIA capstone hoàn thiện phần của mình. Sau đó BSFactor chạy lại kiểm tra, cập nhật trường thu thừa, điểm rủi ro, kết luận và thông tin người ký trong nhật ký/Charter. Không tự chốt kết luận hoặc ký thay.
 
 ### Câu hỏi đề xuất gửi Pháp chế
 
