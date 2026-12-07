@@ -41,5 +41,5 @@ Mỗi bạn sao chép mục dưới đây và ghi một việc cụ thể mình 
 
 ### @BSFactor
 
-- Việc đã làm:
-- Điều học được:
+- Việc đã làm: Chạy kiểm tra cơ sở pháp lý và đồng ý ở Chu trình 1; rà bản đồ mục đích, lineage và kết quả yêu cầu chủ thể ở Chu trình 2; sửa `ngay-06/khai-quat.json` để bảng 12 dòng đạt k=3, l=1, không bỏ dòng. Trong Lab 6, viết mục 5 quyền tài xế và xử lý sự cố trong `ngay-06/dpia.md`, bổ sung R2–R5 về quyết định tự động, thu thừa, sai mục đích và thiếu minh bạch, rà owner nghiệp vụ, chạy script và ghi kết quả vào `ngay-06/lab-6.md`. Với Capstone, kế thừa Charter Ngày 5 và hoàn thiện bảy ý bảo vệ dữ liệu cá nhân; phân vai chỉ dùng chức danh.
+- Điều học được: Đạt k=3 vẫn có thể lộ thuộc tính khi l=1, như nhóm có cùng điểm đến bệnh viện. Script chạy thành công chỉ xác nhận các điều kiện nó kiểm tra, không chứng minh căn cứ pháp lý đúng hoặc biện pháp đã triển khai; cần giữ nguyên điểm rủi ro khi chưa có bằng chứng giảm thiểu. Khi xử lý yêu cầu chủ thể, phải theo cả bản sao trong lineage và phân biệt hạn phản hồi với hạn thực hiện.
