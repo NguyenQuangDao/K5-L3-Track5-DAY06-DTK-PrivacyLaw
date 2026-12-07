@@ -1,4 +1,4 @@
-# Charter quản trị dữ liệu CaseCo · v0 · Nhóm D
+# Charter quản trị dữ liệu CaseCo · v0 · Nhóm DTK
 
 ## Phạm vi và mục tiêu
 

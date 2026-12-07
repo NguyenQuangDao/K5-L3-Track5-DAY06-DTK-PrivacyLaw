@@ -1,4 +1,4 @@
-# Phân công công việc · Nhóm D · L3 Track5 · Ngày 6
+# Phân công công việc · Nhóm DTK · L3 Track5 · Ngày 6
 
 > Tài liệu phân công nội bộ theo [TEAM.md](TEAM.md), [RULES.md](RULES.md), [CHECKPOINTS.md](CHECKPOINTS.md), [RUBRIC.md](RUBRIC.md) và [SUBMISSION.md](SUBMISSION.md). Tuyệt đối không đưa họ tên thật hoặc MSSV lên repo công khai.
 
@@ -28,7 +28,7 @@
    - Ghi đúng **rủi ro còn lại**; không hạ điểm cho đẹp khi chưa có biện pháp thật. DPIA được phép kết luận `DUNG` hoặc `CHAP_NHAN_CO_DIEU_KIEN`.
    - **Dùng AI:** chỉ dùng để giải thích điều luật, khái niệm hoặc lỗi script; **không** nhờ AI điền sẵn kết luận, bản đồ mục đích, rủi ro hay DPIA. Nếu có gợi ý pháp lý/rủi ro từ AI, phải ghi nguồn trong `ngay-06/lab-6.md` và đối chiếu lại với slide/văn bản gốc.
 6. **Quy định Git & nộp bài ([SUBMISSION.md](SUBMISSION.md)):**
-   - Làm chung trên **1 fork** tên `K5-L3-Track5-DAY06-D-PrivacyLaw` (hoặc theo quy ước tên nhóm), nhánh `main`. **Không mở Pull Request vào repo đề bài.**
+   - Làm chung trên **1 fork** tên `K5-L3-Track5-DAY06-DTK-PrivacyLaw` (hoặc theo quy ước tên nhóm), nhánh `main`. **Không mở Pull Request vào repo đề bài.**
    - Đẩy kèm `ket-qua/dpia-tom-tat.md` do script sinh ra.
 
 ---

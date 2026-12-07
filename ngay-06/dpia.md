@@ -1,4 +1,4 @@
-# DPIA · FaceCheck và SafeScore · Nhóm …
+# DPIA · FaceCheck và SafeScore · Nhóm DTK
 
 > Mẫu cho Lab 6. Thay mọi "…" bằng nội dung thật. Các bảng chi tiết nằm trong `luong-du-lieu.csv`, `muc-dich.csv`, `rui-ro.csv`;
 > ở đây chỉ viết phần máy không tính được. Chạy `python3 scripts/kiem_dpia.py` để soát.
@@ -10,22 +10,26 @@
 
 ## 1 · Mô tả
 
-- Tính năng làm gì, cho ai, từ khi nào: …
-- Bên kiểm soát dữ liệu: … · Bên xử lý (nhà cung cấp): …
-- Số tài xế bị ảnh hưởng (ước lượng): …
+- Tính năng làm gì, cho ai, từ khi nào: Gồm hai cấu phần áp dụng cho toàn bộ tài xế đối tác trên ứng dụng CaseCo (hiện ở giai đoạn đặc tả v0.9 gửi Hội đồng dữ liệu thẩm định, chưa bật sản xuất): (A) **FaceCheck** chụp ảnh khuôn mặt đầu mỗi ca khi tài xế bật trạng thái nhận chuyến, gửi kèm ảnh CCCD đã lưu lúc tuyển tới API FaceCheck để đối chiếu danh tính chống cho mượn tài khoản (không khớp 2 lần liên tiếp sẽ tự động tạm khóa tài khoản); (B) **SafeScore** thu tọa độ GPS và tốc độ mỗi 1 giây, gia tốc 50 lần/giây liên tục khi app mở kể cả lúc không chở khách để tính điểm an toàn hằng tuần, xếp mức ưu tiên phân phối cuốc xe và phục vụ xét thưởng/kỷ luật.
+- Bên kiểm soát dữ liệu: Công ty CaseCo (Owner nghiệp vụ dự kiến: Giám đốc Vận hành và Trưởng bộ phận Quản lý tài xế) · Bên xử lý (nhà cung cấp): FaceCheck Pte. Ltd. (Singapore — API nhận diện khuôn mặt) và nhà cung cấp dịch vụ đám mây sao lưu vùng Singapore; ngoài ra có Bên thứ ba là nhà cung cấp SDK phân tích đang bật mặc định trên app tài xế (chưa rõ vị trí máy chủ).
+- Số tài xế bị ảnh hưởng (ước lượng): Toàn bộ tài xế đang hoạt động trên app CaseCo (đặc tả v0.9 chưa nêu tổng quân số tài xế cụ thể, chỉ ghi nhận 41 vụ cho mượn tài khoản và 3 khiếu nại lái xe nguy hiểm trong Quý 3/2026; Khối Vận hành phải bổ sung con số chính xác trước khi lập hồ sơ chính thức Mẫu số 10).
 
 ## 2 · Mục đích, loại dữ liệu và luồng
 
 - Bảng mục đích ở `muc-dich.csv`, luồng ở `luong-du-lieu.csv`, sơ đồ máy sinh ở `ket-qua/dpia-tom-tat.md`.
-- Dữ liệu cá nhân nhạy cảm trong luồng (chép dòng máy in) và vì sao mỗi loại là nhạy cảm: …
+- Dữ liệu cá nhân nhạy cảm trong luồng (chép dòng máy in) và vì sao mỗi loại là nhạy cảm: Máy in `Dữ liệu nhạy cảm trong luồng: anh_cccd, anh_khuon_mat, danh_sach_ung_dung, toa_do_gps, vector_khuon_mat` (đối chiếu Nghị định 356/2025/NĐ-CP Điều 4 và `du-lieu/danh-muc-truong.csv`):
+  - `anh_khuon_mat` và `vector_khuon_mat`: dữ liệu **sinh trắc học** đặc thù dùng để nhận diện duy nhất cá nhân (vector đặc trưng vẫn là dữ liệu sinh trắc học nhạy cảm, không phải ẩn danh; khi bị lộ không thể thay đổi như mật khẩu).
+  - `anh_cccd`: ảnh giấy tờ tùy thân chứa đồng thời số định danh, ảnh chân dung và thông tin nhân thân, nguy cơ cao bị giả mạo danh tính hoặc mở tài khoản trái phép.
+  - `toa_do_gps`: dữ liệu **vị trí của cá nhân** qua dịch vụ định vị; thu liên tục mỗi giây kể cả ngoài chuyến làm lộ nhà riêng, lịch sinh hoạt và các điểm đến nhạy cảm (y tế, tôn giáo).
+  - `danh_sach_ung_dung`: dữ liệu theo dõi **hành vi, thói quen trên không gian mạng** (như ứng dụng ngân hàng, sức khỏe, đối thủ), bị thu qua SDK bên thứ ba bật mặc định. *(Lưu ý thêm: `danh_ba_dien_thoai` xếp loại cơ bản nhưng chứa dữ liệu của bên thứ ba không liên quan tới tính năng.)*
 
 ## 3 · Cần thiết và cân xứng
 
-- Quét mặt mỗi ca có cần không, hay mỗi tuần, hay chỉ khi có dấu hiệu bất thường? Vì sao: …
-- Có cần gửi `anh_cccd` sang nhà cung cấp không, hay chỉ lần đầu: …
-- GPS mỗi giây kể cả lúc không chở khách có cần không: …
-- Những trường máy báo "thu thừa", nhóm xử lý thế nào: …
-- Điều khoản "nhà cung cấp dùng ảnh để cải thiện mô hình": chấp nhận, đàm phán lại hay từ chối: …
+- Quét mặt mỗi ca có cần không, hay mỗi tuần, hay chỉ khi có dấu hiệu bất thường? Vì sao: **Không cần quét mặt đầu mỗi ca cho 100% tài xế.** Quý 3/2026 chỉ ghi nhận 41 vụ cho mượn tài khoản, nên bắt buộc toàn bộ tài xế quét sinh trắc học đầu mỗi ca là không cân xứng (vi phạm nguyên tắc tối thiểu hóa theo Luật 91/2025 Điều 3). Cách ít xâm phạm hơn: chỉ yêu cầu xác thực theo dấu hiệu rủi ro (đăng nhập thiết bị mới, vị trí/giờ hoạt động bất thường, có báo cáo từ hành khách) hoặc lấy mẫu ngẫu nhiên định kỳ theo tuần; ưu tiên so khớp cục bộ trên thiết bị nếu khả thi và luôn có phương án xác minh thay thế không làm mất quyền nhận chuyến oan.
+- Có cần gửi `anh_cccd` sang nhà cung cấp không, hay chỉ lần đầu: **Không cần gửi `anh_cccd` lặp lại mỗi ca.** Nếu cần đối chiếu, chỉ sử dụng `anh_cccd` **một lần duy nhất** lúc đăng ký/tuyển dụng để tạo mẫu tham chiếu an toàn (hoặc xác thực nội bộ tại CaseCo) rồi tách khỏi luồng gọi API hằng ngày; gửi lặp ảnh CCCD sang máy chủ Singapore mỗi ca làm tăng phơi nhiễm dữ liệu nhạy cảm mà không tăng độ chính xác.
+- GPS mỗi giây kể cả lúc không chở khách có cần không: **Không cần và xâm phạm nghiêm trọng đời tư.** Ghi GPS mỗi giây khi tài xế không chở khách biến ứng dụng thành công cụ giám sát đời sống cá nhân ngoài giờ làm việc, còn gia tốc 50 lần/giây vượt xa mức cần thiết để nhận diện phanh gấp/tăng tốc gấp. Cách ít xâm phạm hơn: **chỉ thu GPS và tốc độ trong thời gian đang thực hiện chuyến đi** (tận dụng dữ liệu điều phối chuyến sẵn có), giảm tần suất lấy mẫu (ví dụ 5–10 giây/lần hoặc xử lý sự kiện lái xe cục bộ trên thiết bị rồi chỉ gửi tóm tắt sự kiện), tắt hoàn toàn ghi nhận cảm biến khi không chở khách.
+- Những trường máy báo "thu thừa", nhóm xử lý thế nào: Máy in `Thu thập nhưng không mục đích nào cần (tối thiểu hóa): danh_ba_dien_thoai, danh_sach_ung_dung, vector_khuon_mat`. Cách xử lý: (1) Với `danh_ba_dien_thoai` và `danh_sach_ung_dung` (từ SDK phân tích bên thứ ba bật mặc định): **tắt ngay cấu hình thu thập và gỡ quyền trên app**, chặn trường ngoài danh sách cho phép ở đầu nhận, đo lưu lượng mạng xác nhận ngừng truyền và yêu cầu bên SDK xóa dữ liệu đã thu (nếu có); (2) Với `vector_khuon_mat`: **ngừng lưu vector trả về mỗi ca tại kho CaseCo** vì mục đích đối chiếu chỉ cần `ket_qua_khop` (nếu giữ một mẫu tham chiếu duy nhất thì lưu tách biệt, mã hóa mạnh và xóa trong 30 ngày sau khi nghỉ việc, không coi là ẩn danh). Đồng thời thu hẹp phạm vi thu `anh_cccd` (chỉ lần đầu) và `toa_do_gps`/`gia_toc` (chỉ trong chuyến).
+- Điều khoản "nhà cung cấp dùng ảnh để cải thiện mô hình": chấp nhận, đàm phán lại hay từ chối: **Từ chối dứt khoát và yêu cầu loại bỏ khỏi hợp đồng xử lý dữ liệu.** Ảnh khuôn mặt là dữ liệu sinh trắc học nhạy cảm rất khó ẩn danh hóa triệt để khỏi khả năng tái nhận diện; FaceCheck chỉ là bên xử lý thay mặt CaseCo nên không có cơ sở pháp lý độc lập (`P5: KHONG_CO`) để tái sử dụng ảnh cho huấn luyện mô hình riêng. Đồng thời phải đàm phán rút thời hạn lưu ảnh đầu vào từ 90 ngày xuống tối đa 24 giờ có bằng chứng xóa và cấm tự ý chuyển giao cho nhà thầu phụ.
 
 ## 4 · Chuyển ra nước ngoài
 
@@ -46,10 +50,10 @@ Nguồn đối chiếu: [Nghị định 356/2025/NĐ-CP, Điều 5, 28–29](htt
 
 ## 6 · Kết luận
 
-**Kết luận:** …
+**Kết luận:** DUNG
 
 <!-- Một trong: CHAP_NHAN · CHAP_NHAN_CO_DIEU_KIEN · DUNG -->
 
-- Điều kiện kèm theo (nếu có): …
-- Rủi ro còn lại cao nhất và vì sao chấp nhận được hoặc không: …
-- Người ký (owner nghiệp vụ): … · Nhân sự bảo vệ dữ liệu: … · Ngày: …
+- Điều kiện kèm theo (nếu có): Dừng triển khai bản đặc tả v0.9 hiện tại; chỉ trình Hội đồng dữ liệu thẩm định lại sau khi hoàn tất đủ 5 điều kiện tiên quyết có bằng chứng kiểm chứng: (1) Loại bỏ hoàn toàn 3 mục đích không có cơ sở pháp lý (`P3` xếp ưu tiên cuốc tự động, `P4` thưởng/kỷ luật ngoài thỏa thuận, `P5` FaceCheck tái dùng ảnh cải thiện mô hình); chỉ xét lại P3/P4 nếu có thỏa thuận minh bạch, cơ chế con người rà soát và xác nhận bằng văn bản của Pháp chế; (2) Tắt hoàn toàn thu `danh_ba_dien_thoai`, `danh_sach_ung_dung` ở SDK bên thứ ba, ngừng lưu `vector_khuon_mat` mỗi ca, không gửi lặp `anh_cccd` mỗi ca và giới hạn GPS/cảm biến chỉ trong chuyến ở tần suất tối thiểu (có kiểm chứng lưu lượng mạng); (3) Sửa hợp đồng với FaceCheck: cấm tái dùng ảnh/vector huấn luyện, giảm lưu ảnh từ 90 ngày xuống tối đa 24 giờ có bằng chứng xóa, bổ sung nghĩa vụ báo sự cố kịp thời (đề xuất SLA 4 giờ để CaseCo kịp hạn 72 giờ theo NĐ 356 Điều 29); (4) Lập hồ sơ đánh giá tác động chuyển dữ liệu ra nước ngoài Mẫu số 09 (kèm Mẫu 01a/01b theo NĐ 356 Điều 18) nộp A05 đúng hạn 60 ngày (Luật 91 Điều 20), ưu tiên chuyển sao lưu về Việt Nam và hoàn thiện hồ sơ DPIA chính thức Mẫu số 10 (Luật 91 Điều 21); (5) Bỏ khóa tài khoản tự động không qua người xét duyệt và bỏ màn hình ép đồng ý nhận chuyến, vận hành xác minh thay thế, quy trình khiếu nại và lịch xóa đồng bộ trên backup, kiểm thử thực tế để hạ toàn bộ rủi ro còn lại xuống mức chấp nhận được (≤ 3–4).
+- Rủi ro còn lại cao nhất và vì sao chấp nhận được hoặc không: **9/9** (tại các rủi ro **R2** quyết định tự động khóa tài khoản/giảm cuốc, **R3** thu thừa danh bạ/ứng dụng/GPS ngoài chuyến 50 Hz và **R4** sai mục đích huấn luyện AI & thưởng/kỷ luật; ngoài ra **R5** vẫn ở mức **6/9**). **Không chấp nhận được** vì mọi biện pháp của R2–R5 mới ở mức đề xuất chưa kiểm chứng thực tế (và mức điểm 3 của R1 cùng mức điểm 2 của R6–R7 cũng chưa có bằng chứng hợp đồng/kỹ thuật hoàn tất); triển khai ngay bản v0.9 sẽ gây thiệt hại trực tiếp đến thu nhập và quyền riêng tư của tài xế, đồng thời đặt CaseCo trước rủi ro bị xử phạt và buộc dừng xử lý theo Nghị định 330/2026/NĐ-CP (Điều 43, 55, 56, 71).
+- Người ký (owner nghiệp vụ): Giám đốc Vận hành (phối hợp triển khai: Trưởng bộ phận Quản lý tài xế) · Nhân sự bảo vệ dữ liệu: Nhân sự bảo vệ dữ liệu cá nhân (DPO) · Ngày: 07/12/2026 (bản dự thảo trình Hội đồng dữ liệu, chưa ký duyệt triển khai).
