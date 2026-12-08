@@ -8,8 +8,8 @@
 
 Trên fork công khai, dùng tên GitHub và để trống họ tên, MSSV. Ghi phần việc ở Lab 6 và capstone Ngày 6 vào cột Phân công.
 
-| STT | Tên GitHub      | Họ và tên | MSSV | Phân công                                                                                                                        |
-| --: | --------------- | --------- | ---- | -------------------------------------------------------------------------------------------------------------------------------- |
+| STT | Tên GitHub | Họ và tên | MSSV | Phân công |
+|---:|---|---|---|---|
 |   1 | NguyenQuangDao  | Nguyễn Quang Đạo | 2A202603614 | Nhóm trưởng · Chu trình 1 (gõ), Lab 6 (mục đích, cần thiết, kết luận DPIA), Capstone (DPIA nháp mục 1–3, 6 & kiểm nộp)           |
 |   2 | Nguyenvantung04 | Nguyễn Văn Tùng | 2A202603471 | Chu trình 2 (gõ), Lab 6 (luồng dữ liệu, chuyển nước ngoài, rủi ro lộ/lưu/chuyển), Capstone (DPIA nháp mục 4–5 & soát chéo owner) |
 |   3 | BSFactor        | Nguyễn Nam Khánh | 2A202603871 | Chu trình 3 (gõ), Lab 6 (chạy script, quyền tài xế & 72h, rủi ro tự động/thu thừa, lab-6.md), Capstone (Charter mục Ngày 6)      |
